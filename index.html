@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Статистическая радиотехника — Экзаменационный конспект</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-600-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-700-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono@latest/latin-400-normal.css">
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-soft: #1e293b;
+    --bg-card: #172033;
+    --border: #334155;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --success: #34d399;
+    --warning: #fbbf24;
+  }
+  * { font-family: 'Inter', system-ui, sans-serif; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+  }
+  code, pre { font-family: 'JetBrains Mono', monospace; }
+  .gradient-text {
+    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sidebar {
+    background: linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
+    border-right: 1px solid var(--border);
+  }
+  .topic-btn {
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+  }
+  .topic-btn:hover {
+    background: rgba(56, 189, 248, 0.08);
+    border-left-color: var(--accent);
+  }
+  .topic-btn.active {
+    background: rgba(56, 189, 248, 0.12);
+    border-left-color: var(--accent);
+    color: var(--accent);
+  }
+  .question-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(23, 32, 51, 0.8) 100%);
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+  .question-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.3);
+  }
+  .q-number {
+    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 4px 15px -3px rgba(56, 189, 248, 0.5);
+  }
+  .formula-block {
+    background: rgba(15, 23, 42, 0.8);
+    border-left: 3px solid var(--accent-2);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+  }
+  .key-point {
+    background: rgba(52, 211, 153, 0.08);
+    border-left: 3px solid var(--success);
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    border-radius: 0.5rem;
+  }
+  .warning-point {
+    background: rgba(251, 191, 36, 0.08);
+    border-left: 3px solid var(--warning);
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    border-radius: 0.5rem;
+  }
+  .scheme-block {
+    background: rgba(129, 140, 248, 0.08);
+    border: 1px dashed rgba(129, 140, 248, 0.3);
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .scroll-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.5);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 50;
+  }
+  .scroll-top.visible { opacity: 1; }
+  .scroll-top:hover { transform: translateY(-3px); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  .search-input {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid var(--border);
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+  }
+  .topic-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .highlight { background: rgba(251, 191, 36, 0.3); padding: 0 2px; border-radius: 2px; }
+  .mobile-menu-btn {
+    display: none;
+  }
+  @media (max-width: 1024px) {
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      height: 100vh;
+      width: 85%;
+      max-width: 320px;
+      z-index: 100;
+      transition: left 0.3s ease;
+    }
+    .sidebar.open { left: 0; }
+    .mobile-menu-btn { display: flex; }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 99;
+      display: none;
+    }
+    .overlay.active { display: block; }
+  }
+  .katex { font-size: 1.05em; }
+  .section-header {
+    border-bottom: 2px solid;
+    border-image: linear-gradient(90deg, #38bdf8 0%, #818cf8 50%, transparent 100%) 1;
+  }
+  .fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Mobile overlay -->
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- Mobile menu button -->
+<button class="mobile-menu-btn fixed top-4 left-4 z-50 bg-slate-800 border border-slate-700 rounded-lg p-2 text-slate-200" onclick="toggleSidebar()">
+  <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+</button>
+
+<div class="flex min-h-screen">
+  <!-- Sidebar -->
+  <aside class="sidebar w-80 min-h-screen p-6 overflow-y-auto flex-shrink-0" id="sidebar">
+    <div class="mb-8">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center">
+          <svg width="22" height="22" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg gradient-text">СРТ</h1>
+          <p class="text-xs text-slate-400">Конспект</p>
+        </div>
+      </div>
+      <p class="text-sm text-slate-400 mt-4">Статистическая радиотехника</p>
+      <p class="text-xs text-slate-500 mt-1">58 вопросов • 12 листов</p>
+    </div>
+
+    <!-- Search -->
+    <div class="mb-6">
+      <input type="text" id="searchInput" placeholder="Поиск по вопросам..." class="search-input w-full px-4 py-2 rounded-lg text-sm text-slate-200">
+    </div>
+
+    <!-- Topics navigation -->
+    <nav class="space-y-1 text-sm">
+      <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2 px-3">Разделы</div>
+      <a href="#topic-1" class="topic-btn block px-3 py-2 rounded-lg text-slate-300" data-topic="1">
+        <div class="flex items-center justify-between">
+          <span>1. Введение. Параметры ЭМП</span>
+          <span class="text-xs text-slate-500">1–4</span>
+        </div>
+      </a>
+      <a href="#topic-2" class="topic-btn block px-3 py-2 rounded-lg text-slate-300" data-topic="2">
+        <div class="flex items-center justify-between">
+          <span>2. Распространение сигналов</span>
+          <span class="text-xs text-slate-500">5–6, 19</span>
+        </div>
+      </a>
+      <a href="#topic-3" class="topic-btn block px-3 py-2 rounded-lg text-slate-300" data-topic="3">
+        <div class="flex items-center justify-between">
+          <span>3. Вероятностные характеристики</span>
+          <span class="text-xs text-slate-500">7–8</span>
+        </div>
+      </a>
+      <a href="#topic-4" class="topic-btn block px-3 py-2 rounded-lg text-slate-300" data-topic="4">
+        <div class="flex items-center justify-between">
+          <span>4. Эргодичность. Корреляция</span>
+          <span class="text-xs text-slate-500">9–12</span>
+        </div>
+      </a>
+      <a href="#topic-5" class="topic-btn block px-3 py-2 rounded-lg text-slate-300" data-topic="5">
+        <div class="flex items-center justify-between">
+          <span>5. Узкополосные процессы</span>
+          <span class="text-xs text-slate-500">13–16</span>
+        </div>
+      </a>
+      <a href="#topic-6" class="topic-btn block px-3 py-2 rounded-lg text-slate-300" data-topic="6">
+        <div class="flex items-center justify-between">
+          <span>6. Преобразование СП</span>
+          <span class="text-xs text-slate-500">17–18</span>
+        </div>
+      </a>
+      <a href="#topic-7" class="topic-btn block px-3 py-2 rounded-lg text-slate-300" data-topic="7">
+        <div class="flex items-center justify-between">
+          <span>7. Теория обнаружения</span>
+          <span class="text-xs text-slate-500">20–25</span>
+        </div>
+      </a>
+      <a href="#topic-8" class="topic-btn block px-3 py-2 rounded-lg text-slate-300" data-topic="8">
+        <div class="flex items-center justify-between">
+          <span>8. Обнаружение в БГШ</span>
+          <span class="text-xs text-slate-500">26–31</span>
+        </div>
+      </a>
+      <a href="#topic-9" class="topic-btn block px-3 py-2 rounded-lg text-slate-300" data-topic="9">
+        <div class="flex items-center justify-between">
+          <span>9. Характеристики обнаружителя</span>
+          <span class="text-xs text-slate-500">32–37</span>
+        </div>
+      </a>
+      <a href="#topic-10" class="topic-btn block px-3 py-2 rounded-lg text-slate-300" data-topic="10">
+        <div class="flex items-center justify-between">
+          <span>10. Измерение параметров</span>
+          <span class="text-xs text-slate-500">38–47</span>
+        </div>
+      </a>
+      <a href="#topic-11" class="topic-btn block px-3 py-2 rounded-lg text-slate-300" data-topic="11">
+        <div class="flex items-center justify-between">
+          <span>11. Разрешение. Фильтрация</span>
+          <span class="text-xs text-slate-500">48–56</span>
+        </div>
+      </a>
+      <a href="#topic-12" class="topic-btn block px-3 py-2 rounded-lg text-slate-300" data-topic="12">
+        <div class="flex items-center justify-between">
+          <span>12. Распознавание. Практика</span>
+          <span class="text-xs text-slate-500">57–58</span>
+        </div>
+      </a>
+    </nav>
+
+    <div class="mt-8 pt-6 border-t border-slate-800">
+      <div class="text-xs text-slate-500">
+        <p>💡 Совет: используйте поиск или навигацию для быстрого перехода к нужному вопросу.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="flex-1 p-6 lg:p-12 max-w-5xl mx-auto w-full">
+    <!-- Hero -->
+    <header class="mb-12 pt-12 lg:pt-0">
+      <div class="mb-4">
+        <span class="topic-badge">Экзаменационный конспект</span>
+      </div>
+      <h1 class="text-4xl lg:text-5xl font-bold mb-4">
+        <span class="gradient-text">Статистическая радиотехника</span>
+      </h1>
+      <p class="text-lg text-slate-400 mb-6">Полный структурированный конспект по 58 экзаменационным вопросам. Все формулы, схемы и ключевые определения в одном месте.</p>
+      <div class="flex flex-wrap gap-3 text-sm">
+        <div class="px-4 py-2 rounded-lg bg-slate-800/50 border border-slate-700">
+          <span class="text-slate-400">Вопросов:</span>
+          <span class="font-semibold text-sky-400 ml-1">58</span>
+        </div>
+        <div class="px-4 py-2 rounded-lg bg-slate-800/50 border border-slate-700">
+          <span class="text-slate-400">Разделов:</span>
+          <span class="font-semibold text-indigo-400 ml-1">12</span>
+        </div>
+        <div class="px-4 py-2 rounded-lg bg-slate-800/50 border border-slate-700">
+          <span class="text-slate-400">Формул:</span>
+          <span class="font-semibold text-emerald-400 ml-1">50+</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Topic 1 -->
+    <section id="topic-1" class="mb-16 scroll-mt-8">
+      <div class="section-header pb-3 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-sky-400 tracking-widest">ЛИСТ 1</span>
+        </div>
+        <h2 class="text-3xl font-bold mt-2">Введение. Параметры ЭМП и классификация РЭС</h2>
+        <p class="text-slate-400 mt-2">Вопросы 1–4</p>
+      </div>
+
+      <!-- Q1 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="1">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">1</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold mb-1">Пространственные и временные параметры ЭМП</h3>
+            <p class="text-sm text-slate-400">Физические основы измерения ПЭМП</p>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>ЭМП описывается системой уравнений Максвелла. В определённой системе координат выделяют <strong class="text-sky-400">8 ПЭМП</strong> (4 временных и 4 пространственных).</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">⏱ Временные параметры:</h4>
+          <ul class="space-y-2 ml-4">
+            <li><strong class="text-emerald-400">Амплитуда (А)</strong> — основа измерения: уравнение дальности РЛС. Влияет на энергию сигнала.</li>
+            <li><strong class="text-emerald-400">Частота (f₀) / длина волны (λ)</strong> — основа: эффекты Доплера. Влияние на сигнал нелинейное.</li>
+            <li><strong class="text-emerald-400">Время задержки (tз)</strong> — основа: постоянство скорости света (c = 3·10⁸ м/с). Связано с дальностью: <span class="formula-inline">\(t_з \approx 2R/c\)</span></li>
+            <li><strong class="text-emerald-400">Фаза (φ)</strong> — основа: гармонический характер ЭМП.</li>
+          </ul>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">📐 Пространственные параметры:</h4>
+          <ul class="space-y-2 ml-4">
+            <li><strong class="text-indigo-400">Поляризация (2 параметра)</strong> — основа: поперечный характер ЭМП в дальней зоне. Описывает внутреннюю структуру (эллиптическое колебание).</li>
+            <li><strong class="text-indigo-400">Направление распространения (углы места и азимута)</strong> — основа: прямолинейность распространения (вектор Умова-Пойнтинга). Описывает внешнюю структуру.</li>
+          </ul>
+
+          <div class="key-point">
+            <strong class="text-emerald-400">Физическая основа измерения:</strong> взаимосвязь ПЭМП (дуальность поля) и наличие производных (линейное/нелинейное влияние).
+          </div>
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="2">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">2</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Временные параметры ЭМП (детализация)</h3>
+          </div>
+        </div>
+        <div class="text-slate-300 leading-relaxed">
+          <p>См. вопрос 1. <strong class="text-amber-400">Акцент:</strong> Амплитуда и Длительность — <em>безусловные</em> энергетические параметры, а частота, фаза и время задержки влияют на энергию только в оптическом диапазоне или через длительность.</p>
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="3">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">3</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">РЭС как открытые информационные системы и их классификация</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Радиоэлектронные системы (РЭС) осуществляют информационное взаимодействие с воздушно-космическими объектами (ВКО). Штатные РЭС носят <strong class="text-sky-400">открытый характер</strong> (разомкнутые, без обратных связей), поэтому приоритетом является информационное содержание сигналов.</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Классификация по способу извлечения информации:</h4>
+
+          <div class="grid md:grid-cols-3 gap-3 mt-4">
+            <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+              <div class="font-bold text-emerald-400 mb-2">РЭС-1</div>
+              <div class="text-sm text-slate-300"><strong>Передачи информации</strong> — информационный обмен. Априорное согласование частот и кодирования.</div>
+              <div class="text-xs text-slate-400 mt-2">Примеры: ИТС, КРЛ, линии связи</div>
+            </div>
+            <div class="p-4 rounded-xl bg-sky-500/10 border border-sky-500/30">
+              <div class="font-bold text-sky-400 mb-2">РЭС-2</div>
+              <div class="text-sm text-slate-300"><strong>Извлечения информации</strong> — информационное сотрудничество. Обработка информации, накладываемой на сигнал при переотражении от ВКО.</div>
+              <div class="text-xs text-slate-400 mt-2">Примеры: РЛС (СПРН, СККП), ОЭС</div>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30">
+              <div class="font-bold text-rose-400 mb-2">РЭС-3</div>
+              <div class="text-sm text-slate-300"><strong>Разрушения информации</strong> — информационный конфликт. Создание помех.</div>
+              <div class="text-xs text-slate-400 mt-2">Примеры: РЭС РЭП</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="4">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">4</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Классификация и характеристики наблюдаемых ВКО</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>ВКО классифицируются по <strong class="text-sky-400">этапам траектории полёта</strong> и <strong class="text-sky-400">степени управляемости</strong>.</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">По этапам полёта:</h4>
+          <ul class="space-y-2 ml-4">
+            <li><strong class="text-emerald-400">Этап запуска (АУТ):</strong> РН, ступени, ГЧ, БР, МБР.</li>
+            <li><strong class="text-emerald-400">Этап полёта по орбите (БУТ):</strong> КА, КК, ОКС, космический мусор. Орбиты: LEO, MEO, GEO, эллиптические.</li>
+            <li><strong class="text-emerald-400">Этап снижения в атмосфере:</strong> ГЧ, ББ, спускаемые модули, КР.</li>
+          </ul>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">По организационной принадлежности:</h4>
+          <ul class="space-y-2 ml-4">
+            <li><strong class="text-indigo-400">Кооперируемые («управляемые»):</strong> отечественные и зарубежные КА, РН. Взаимодействуют через БРЭС (бортовые РЭС).</li>
+            <li><strong class="text-indigo-400">Некооперируемые («неуправляемые»):</strong> космический мусор, фрагменты, иностранные КА. Взаимодействуют путём переотражения сигналов НРЭС от корпуса.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Topic 2 -->
+    <section id="topic-2" class="mb-16 scroll-mt-8">
+      <div class="section-header pb-3 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-sky-400 tracking-widest">ЛИСТ 2</span>
+        </div>
+        <h2 class="text-3xl font-bold mt-2">Распространение сигналов. Атмосфера. Модели</h2>
+        <p class="text-slate-400 mt-2">Вопросы 5, 6, 19</p>
+      </div>
+
+      <!-- Q5 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="5">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">5</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Влияние ионосферы и тропосферы на параметры радиосигналов</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Земная атмосфера имеет слоистую структуру и динамична, что приводит к искажению временных и пространственных ПЭМП.</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">🌍 Тропосфера (0–12 км):</h4>
+          <p>Содержит 80% массы атмосферы.</p>
+          <ul class="space-y-2 ml-4">
+            <li><strong>Рефракция</strong> — искривление траектории луча из-за изменения коэффициента преломления n.</li>
+            <li><strong>Поглощение</strong> — кислородом и водяными парами.</li>
+            <li><strong>Рассеяние</strong> — на гидрометеорах (дождь, снег, туман).</li>
+          </ul>
+          <div class="key-point">
+            <strong>Влияние на сигнал:</strong> уменьшение амплитуды (затухание), увеличение времени задержки, изменение угла места прихода сигнала.
+          </div>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">🌌 Ионосфера (60–3500 км):</h4>
+          <p>Ионизированный газ (плазма) с электронной концентрацией \(N_e\).</p>
+          <ul class="space-y-2 ml-4">
+            <li><strong>Рефракция</strong> — вплоть до полного отражения сигнала.</li>
+            <li><strong>Фазовая дисперсия</strong> — зависимость фазовой скорости от частоты.</li>
+            <li><strong>Поворот плоскости поляризации</strong> — эффект Фарадея в магнитном поле Земли.</li>
+          </ul>
+
+          <div class="formula-block">
+            <strong class="text-amber-400">Условие отражения:</strong> существует критическая частота
+            <div class="mt-2 text-center">\(f_{кр} = 8.80\sqrt{N_e}\)</div>
+            <div class="mt-2 text-center">Отражение при наклонном падении: \(f < f_{кр}\sec\theta\)</div>
+          </div>
+
+          <div class="warning-point">
+            <strong>«Окна прозрачности»:</strong> атмосфера пропускает ЭМП в оптическом диапазоне (0.3–1.0 мкм и 8–12 мкм) и в радиодиапазоне (УКВ, примерно от 2.5 мм до 20–50 м).
+          </div>
+        </div>
+      </article>
+
+      <!-- Q6 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="6">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">6</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Сигналы и помехи в различных сечениях РЭС</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Входное колебание приёмника представляет собой смесь сигнала и помехи.</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">По характеру воздействия:</h4>
+          <ul class="space-y-2 ml-4">
+            <li><strong class="text-emerald-400">Аддитивные:</strong> \(Z(t) = S(t) + N(t)\) — помеха просто складывается с сигналом.</li>
+            <li><strong class="text-emerald-400">Мультипликативные:</strong> \(S_1(t; a_1[N(t)], ...)\) — помеха модулирует параметры сигнала.</li>
+          </ul>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">По происхождению:</h4>
+          <div class="grid md:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div class="font-bold text-sky-400 mb-2">Естественные</div>
+              <div class="text-sm">
+                <strong>Внешние:</strong> шумы антенны, космические шумы, атмосферные (грозы), отражения от метеообразований.<br>
+                <strong>Внутренние:</strong> собственные шумы приёмника (тепловые шумы сопротивлений, дробовой эффект).
+              </div>
+              <div class="formula-block mt-2 text-sm">
+                Тепловой шум: \(E_N(\omega) = 2kTR\)
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div class="font-bold text-rose-400 mb-2">Искусственные</div>
+              <div class="text-sm">
+                <strong>Организованные противником (РЭП):</strong><br>
+                • Активные (излучение помех)<br>
+                • Пассивные (дипольные отражатели, металлизированные облака, оконные помехи)<br>
+                <strong>Промышленные:</strong> помехи от других РЭС в том же диапазоне.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q19 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="19">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">19</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Модели сигналов и помех</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Модель должна быть математически простой, но отражать все существенные черты реального процесса.</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Модели сигналов:</h4>
+          <ul class="space-y-2 ml-4">
+            <li><strong class="text-emerald-400">Полностью известный (детерминированный):</strong> форма \(S(t)\) задана точно.</li>
+            <li><strong class="text-emerald-400">Квазидетерминированный:</strong> форма сигнала \(f(t)\) известна, но параметры случайны.</li>
+            <li><strong class="text-emerald-400">Чисто случайный:</strong> структура приближается к гауссовскому шуму (огибающая по Релею).</li>
+          </ul>
+
+          <div class="formula-block">
+            <strong class="text-amber-400">Базовая модель радиосигнала:</strong>
+            <div class="mt-2 text-center">\(S(t) = A_0 f(t-\tau)\cos[\omega_0 t + \Omega_D(t-\tau) + \varphi_0]\)</div>
+            <div class="mt-3 text-sm text-slate-400">Случайные параметры: амплитуда \(A\), время задержки \(\tau\), доплеровский сдвиг \(\Omega_D\), начальная фаза \(\varphi_0\).</div>
+          </div>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Модели помех:</h4>
+          <ul class="space-y-2 ml-4">
+            <li><strong class="text-indigo-400">Белый гауссовский шум (БГШ):</strong> \(E_N(\omega) = N_0/2\), корреляционная функция — дельта-функция.</li>
+            <li><strong class="text-indigo-400">Небелый (коррелированный) гауссовский шум:</strong> неравномерный спектр \(E_N(\omega)\) и протяжённая корреляционная функция.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Topic 3 -->
+    <section id="topic-3" class="mb-16 scroll-mt-8">
+      <div class="section-header pb-3 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-sky-400 tracking-widest">ЛИСТ 3</span>
+        </div>
+        <h2 class="text-3xl font-bold mt-2">Вероятностные характеристики случайных процессов</h2>
+        <p class="text-slate-400 mt-2">Вопросы 7–8</p>
+      </div>
+
+      <!-- Q7 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="7">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">7</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Одномерная, двухмерная и n-мерная плотности вероятности</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Случайный процесс (СП) \(X(t)\) — функция времени, которая в результате опыта может принять тот или иной заранее неизвестный вид (реализацию \(x_k(t)\)).</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Одномерная ПВ \(W(x_1, t_1)\):</h4>
+          <p>Характеризует вероятностные свойства процесса лишь для одного момента времени \(t_1\).</p>
+          <div class="formula-block">
+            <strong>Числовые характеристики (сечения):</strong>
+            <div class="mt-2">Математическое ожидание: \(m_x(t_1) = M[X(t_1)]\)</div>
+            <div class="mt-1">Дисперсия: \(D_x(t_1) = M[(X(t_1) - m_x(t_1))^2]\)</div>
+            <div class="mt-1">Средний квадрат: \(M[X^2(t_1)] = D_x(t_1) + m_x^2(t_1)\)</div>
+          </div>
+          <div class="warning-point">
+            <strong>Недостаток:</strong> одномерная ПВ ничего не говорит о скорости флуктуации.
+          </div>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Двумерная ПВ \(W(x_1, t_1; x_2, t_2)\):</h4>
+          <p>Характеризует степень связи (корреляции) между сечениями процесса в моменты \(t_1\) и \(t_2\). Позволяет найти корреляционную функцию.</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">n-мерная ПВ:</h4>
+          <p>Даёт наиболее полную характеристику СП. Число сечений \(n\) определяется теоремой Котельникова:</p>
+          <div class="formula-block">
+            \(n = 2\Delta F \cdot T\), где \(\Delta F\) — ширина спектра флуктуаций, \(T\) — длительность.
+          </div>
+        </div>
+      </article>
+
+      <!-- Q8 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="8">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">8</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Стационарность случайного процесса</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong class="text-sky-400">Стационарность</strong> — свойство СП сохранять свои статистические характеристики во времени.</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Строго стационарный процесс (в узком смысле):</h4>
+          <p>Для любого \(n\) и любого сдвига \(\tau\) многомерные ПВ инвариантны:</p>
+          <div class="formula-block">
+            \(W(x_1, t_1) = W(x_1)\)<br>
+            \(W(x_1, t_1; x_2, t_2) = W(x_1, x_2, \tau)\), где \(\tau = t_2 - t_1\)
+          </div>
+          <p><strong>Следствие:</strong> МО и Дисперсия — константы.</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Стационарный в широком смысле:</h4>
+          <p>Три условия:</p>
+          <ol class="list-decimal ml-6 space-y-1">
+            <li>МО постоянно: \(m_x(t) = const\)</li>
+            <li>Дисперсия постоянна: \(D_x(t) = const\)</li>
+            <li>КФ зависит только от разности времён: \(R_x(t_1, t_2) = R_x(\tau)\)</li>
+          </ol>
+
+          <div class="key-point">
+            <strong>Соотношение:</strong> Строго стационарный процесс (при существовании 2-х начальных моментов) всегда является стационарным в широком смысле. Обратное — для гауссовских процессов.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Topic 4 -->
+    <section id="topic-4" class="mb-16 scroll-mt-8">
+      <div class="section-header pb-3 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-sky-400 tracking-widest">ЛИСТ 4</span>
+        </div>
+        <h2 class="text-3xl font-bold mt-2">Эргодичность. Корреляционная функция. Винер-Хинчин</h2>
+        <p class="text-slate-400 mt-2">Вопросы 9–12</p>
+      </div>
+
+      <!-- Q9 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="9">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">9</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Экспериментальное оценивание характеристик СП</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>В основе — теорема Чебышева: среднее арифметическое при неограниченном увеличении числа опытов сходится по вероятности к математическому ожиданию.</p>
+          <ul class="space-y-2 ml-4">
+            <li><strong>Оценка МО:</strong> статистическое среднее арифметическое значений сечений.</li>
+            <li><strong>Оценка дисперсии:</strong> если МО известно — статистическая дисперсия; если неизвестно — в знаменателе используется \((n-1)\) для несмещённости.</li>
+            <li><strong>Оценка ПВ:</strong> через частоту случайного события (отношение числа реализаций, проходящих через интервал \([x, x+dx]\), к общему числу \(n\)).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Q10 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="10">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">10</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Эргодическая теорема</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong class="text-sky-400">Эргодический процесс</strong> — процесс, вероятностные характеристики которого могут быть получены усреднением по времени <em>одной типичной реализации</em> \(x(t)\).</p>
+
+          <div class="key-point">
+            <strong>Условие эргодичности:</strong> процесс должен быть стационарным, а его КФ должна стремиться к нулю при \(\tau \to \infty\).
+          </div>
+
+          <div class="formula-block">
+            <strong>Оценка МО по времени:</strong>
+            <div class="mt-2 text-center">\(\langle x(t)\rangle = \lim_{T\to\infty}\frac{1}{T}\int_0^T x(t)\,dt\)</div>
+            <div class="mt-2 text-sm text-slate-400">На практике \(T\) конечно, используется дискретное осреднение с шагом \(\Delta t = 1/(2\Delta F)\).</div>
+          </div>
+
+          <p><strong>Физический смысл:</strong> МО — постоянная составляющая, дисперсия — средняя мощность переменной составляющей (флуктуаций).</p>
+        </div>
+      </article>
+
+      <!-- Q11 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="11">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">11</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Ковариационная и корреляционная функции</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <div class="formula-block">
+            <strong>Ковариационная функция (КвФ):</strong>
+            <div class="mt-1">\(K_x(\tau) = M[X(t)\cdot X(t+\tau)]\)</div>
+            <div class="mt-3"><strong>Корреляционная функция (КФ):</strong></div>
+            <div class="mt-1">\(R_x(\tau) = M[(X(t)-m_x)(X(t+\tau)-m_x)]\)</div>
+            <div class="mt-3">Связь: \(K_x(\tau) = R_x(\tau) + m_x^2\). Для центрированных процессов (\(m_x=0\)) они совпадают.</div>
+          </div>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Основные свойства КФ:</h4>
+          <ul class="space-y-2 ml-4">
+            <li><strong>Чётная функция:</strong> \(R_x(-\tau) = R_x(\tau)\)</li>
+            <li><strong>Максимальна при \(\tau=0\):</strong> \(R_x(0) \geq |R_x(\tau)|\); значение \(R_x(0)\) равно дисперсии (для центрированного).</li>
+            <li><strong>При \(\tau\to\infty\):</strong> \(R_x(\infty) = 0\) (для процессов без периодических составляющих).</li>
+          </ul>
+
+          <div class="formula-block">
+            <strong>Нормированная КФ:</strong> \(r_x(\tau) = R_x(\tau)/R_x(0)\), изменяется от \(-1\) до \(1\).<br>
+            <strong>Время корреляции \(\tau_к\):</strong> полуширина основания равновеликого прямоугольника под графиком \(R_x(\tau)\). Чем уже КФ — тем быстрее флуктуирует процесс.
+          </div>
+        </div>
+      </article>
+
+      <!-- Q12 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="12">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">12</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Преобразование Винера-Хинчина. СПСМ</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Для стационарных СП прямое преобразование Фурье неприменимо (энергия бесконечна), поэтому вводится <strong class="text-sky-400">СПСМ \(E_x(f)\)</strong>.</p>
+
+          <div class="formula-block">
+            <strong>Теорема Винера-Хинчина:</strong> КвФ и СПСМ стационарного СП связаны парой взаимно обратных преобразований Фурье:
+            <div class="mt-2">\(E_x(f) = \int_{-\infty}^{\infty} K_x(\tau)\,e^{-j2\pi f\tau}\,d\tau\)</div>
+            <div class="mt-1">\(K_x(\tau) = \int_{-\infty}^{\infty} E_x(f)\,e^{j2\pi f\tau}\,df\)</div>
+          </div>
+
+          <div class="key-point">
+            <strong>Следствие:</strong> чем уже КФ (быстрые флуктуации) — тем шире СПСМ, и наоборот. Обе функции чётные.
+          </div>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Белый шум (БШ):</h4>
+          <div class="formula-block">
+            Равномерная СПСМ: \(E_N(f) = N_0/2\)<br>
+            КФ — дельта-функция: \(R_N(\tau) = (N_0/2)\delta(\tau)\) — мгновенная корреляция.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Topic 5 -->
+    <section id="topic-5" class="mb-16 scroll-mt-8">
+      <div class="section-header pb-3 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-sky-400 tracking-widest">ЛИСТ 5</span>
+        </div>
+        <h2 class="text-3xl font-bold mt-2">Узкополосные процессы. Белый шум. Гауссовские СП</h2>
+        <p class="text-slate-400 mt-2">Вопросы 13–16</p>
+      </div>
+
+      <!-- Q13 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="13">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">13</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Узкополосные процессы. Белый шум</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong class="text-sky-400">Узкополосный СП (УСП):</strong> процесс, спектральная плотность которого сосредоточена в узкой полосе \(\Delta F\) вокруг несущей \(f_c\), причём \(\Delta F \ll f_c\).</p>
+
+          <p><strong class="text-sky-400">Белый шум (БШ):</strong> стационарный СП с постоянной СПСМ \(E_N(f) = N_0/2\). КФ — дельта-функция \(R_N(\tau) = \frac{N_0}{2}\delta(\tau)\) — мгновенная корреляция.</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Источники возникновения помех:</h4>
+          <ul class="space-y-2 ml-4">
+            <li><strong>Естественные внутренние:</strong> тепловые шумы (формула Найквиста \(E_N(\omega) = 2kTR\)); дробовые шумы.</li>
+            <li><strong>Естественные внешние:</strong> шумы антенны, космические, атмосферные.</li>
+            <li><strong>Искусственные:</strong> промышленные, организованные противником.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Q14 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="14">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">14</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Взаимная корреляционная функция и ВСПСМ</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <div class="formula-block">
+            <strong>Взаимная КФ (ВКФ):</strong> характеризует степень связи между сечениями двух различных СП \(X(t)\) и \(Y(t)\):
+            <div class="mt-2">\(R_{XY}(\tau) = M[X(t)Y(t+\tau)]\)</div>
+          </div>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Отличие от АКФ:</h4>
+          <ul class="space-y-2 ml-4">
+            <li>ВКФ <strong>не является чётной</strong>: \(R_{XY}(\tau) \neq R_{XY}(-\tau)\)</li>
+            <li>Справедливо: \(R_{XY}(\tau) = R_{YX}(-\tau)\)</li>
+            <li>Максимум ВКФ не обязательно при \(\tau=0\)</li>
+            <li>Описывает степень похожести сигналов</li>
+          </ul>
+
+          <div class="formula-block">
+            <strong>Взаимная СПСМ (обобщённая теорема Винера-Хинчина):</strong>
+            <div class="mt-2">\(E_{XY}(f) = \int_{-\infty}^{\infty} R_{XY}(\tau)\,e^{-j2\pi f\tau}\,d\tau\)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q15 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="15">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">15</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Гауссовские случайные процессы</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>СП называется гауссовским, если его n-мерная ПВ является нормальной.</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Основные свойства:</h4>
+          <ul class="space-y-2 ml-4">
+            <li>Одномерная ПВ — колоколообразная, полностью определяется \(m\) и \(\sigma^2\).</li>
+            <li><strong class="text-emerald-400">Некоррелированность = Независимость</strong> (для не-гауссовских — не всегда верно).</li>
+            <li>n-мерная ПВ полностью определяется ковариационной функцией.</li>
+            <li>Гауссовский СП, стационарный в широком смысле, автоматически строго стационарен.</li>
+            <li>При прохождении через любую линейную систему на выходе — гауссовский процесс.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Q16 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="16">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">16</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Огибающая, фаза и квадратурные составляющие УСП</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <div class="formula-block">
+            <strong>Представление УСП:</strong>
+            <div class="mt-2">\(Z(t) = a(t)\cos[\omega_c t + \varphi(t)]\)</div>
+            <div class="mt-2">где \(a(t)\) — медленно меняющаяся огибающая, \(\varphi(t)\) — полная фаза.</div>
+          </div>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Квадратурные составляющие:</h4>
+          <div class="formula-block">
+            \(Z(t) = X(t)\cos(\omega_c t) - Y(t)\sin(\omega_c t)\)<br>
+            где \(X(t) = a(t)\cos\varphi(t)\) и \(Y(t) = a(t)\sin\varphi(t)\)
+          </div>
+
+          <p><strong>Сопряжённый процесс:</strong> для однозначного определения \(a(t)\) и \(\varphi(t)\) используется сопряжённый по Гильберту процесс \(Z_c(t)\) (фазовый сдвиг на \(-\pi/2\)).</p>
+
+          <div class="formula-block">
+            <strong>Статистические характеристики:</strong>
+            <div class="mt-2">Огибающая: \(a(t) = \sqrt{X^2(t) + Y^2(t)}\)</div>
+            <div class="mt-2">Для гауссовского шума: квадратурные — нормальное распределение; <strong>огибающая — Релея</strong>, фаза — равномерное на \([0, 2\pi]\).</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Topic 6 -->
+    <section id="topic-6" class="mb-16 scroll-mt-8">
+      <div class="section-header pb-3 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-sky-400 tracking-widest">ЛИСТ 6</span>
+        </div>
+        <h2 class="text-3xl font-bold mt-2">Преобразование СП в линейных и нелинейных системах</h2>
+        <p class="text-slate-400 mt-2">Вопросы 17–18</p>
+      </div>
+
+      <!-- Q17 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="17">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">17</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Преобразование СП линейными системами</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Анализ носит статистический характер. Находят МО, дисперсию, КвФ и СПСМ.</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Два случая, когда ПВ остаётся нормальной:</h4>
+          <ol class="list-decimal ml-6 space-y-1">
+            <li>ПВ входного сигнала нормальная.</li>
+            <li>Линейная система — узкополосный фильтр (\(\Delta f_{сист} \ll \Delta F_{вх}\)) — по ЦПТ.</li>
+          </ol>
+
+          <div class="formula-block">
+            <strong>СПСМ на выходе:</strong>
+            <div class="mt-2 text-center">\(E_{Z_1}(\omega) = |K(j\omega)|^2 \cdot E_Z(\omega)\)</div>
+            <div class="mt-2 text-sm text-slate-400">Зависит только от АЧХ, не зависит от ФЧХ!</div>
+          </div>
+
+          <div class="formula-block">
+            <strong>Дисперсия выходного процесса:</strong>
+            <div class="mt-2">\(\sigma_{Z_1}^2 = K_{Z_1}(0) - K_{Z_1}(\infty)\)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q18 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="18">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">18</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Преобразование СП нелинейными системами</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Классическая цепочка (анализ амплитудного детектора):</h4>
+          <div class="scheme-block">
+            <strong>Шум → УПЧ → Квадратор → ФНЧ</strong>
+          </div>
+
+          <ul class="space-y-3 ml-4 mt-4">
+            <li><strong>На входе:</strong> широкополосный БШ с нормальным распределением, \(M=0\).</li>
+            <li><strong>После УПЧ:</strong> сигнал остаётся гауссовским, огибающая — <strong>Релей</strong>, фаза — <strong>равномерный</strong>.</li>
+            <li><strong>После квадратора</strong> \(Y(t) = \alpha X^2(t)\): распределение — \(\chi^2\). Спектр расширяется.</li>
+            <li><strong>После ФНЧ:</strong> итоговое распределение — <strong>экспоненциальное</strong>.</li>
+          </ul>
+
+          <div class="key-point">
+            <strong>Цепочка распределений:</strong> Нормальное → Релей (огибающая) → \(\chi^2\) → Экспоненциальное.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Topic 7 -->
+    <section id="topic-7" class="mb-16 scroll-mt-8">
+      <div class="section-header pb-3 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-sky-400 tracking-widest">ЛИСТ 7</span>
+        </div>
+        <h2 class="text-3xl font-bold mt-2">Теория обнаружения. Критерии оптимальности</h2>
+        <p class="text-slate-400 mt-2">Вопросы 20–25</p>
+      </div>
+
+      <!-- Q20 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="20">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">20</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Задачи обработки сигналов</h3>
+          </div>
+        </div>
+        <div class="space-y-3 text-slate-300 leading-relaxed">
+          <p>В РЭС последовательно решаются 5 основных задач:</p>
+          <ol class="list-decimal ml-6 space-y-2">
+            <li><strong class="text-emerald-400">Обнаружение:</strong> есть сигнал или нет (есть цель или нет).</li>
+            <li><strong class="text-emerald-400">Различение:</strong> какой именно сигнал из множества возможных.</li>
+            <li><strong class="text-emerald-400">Оценка параметров (измерение):</strong> численные значения параметров (амплитуда, частота, фаза, время задержки).</li>
+            <li><strong class="text-emerald-400">Фильтрация и предсказание:</strong> оценка изменяющихся во времени параметров или прогнозирование.</li>
+            <li><strong class="text-emerald-400">Разрешение сигналов:</strong> способность воспринимать два близко расположенных сигнала как раздельные.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Q21 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="21">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">21</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Основные понятия теории обнаружения</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>На вход приёмника поступает колебание \(Z(t)\). Две гипотезы:</p>
+          <div class="grid md:grid-cols-2 gap-3 mt-4">
+            <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div class="font-bold text-sky-400 mb-2">\(H_0\)</div>
+              <div class="text-sm">Гипотеза о наличии только шума: \(Z(t) = N(t)\)</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div class="font-bold text-emerald-400 mb-2">\(H_1\)</div>
+              <div class="text-sm">Гипотеза о наличии смеси: \(Z(t) = S(t) + N(t)\)</div>
+            </div>
+          </div>
+
+          <p class="mt-4">Пространство наблюдений \(\Gamma\) разбивается на области \(\Gamma_0\) (сигнала нет) и \(\Gamma_1\) (сигнал есть).</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Ошибки двух родов:</h4>
+          <ul class="space-y-2 ml-4">
+            <li><strong class="text-rose-400">Ложная тревога (ЛТ, вероятность F):</strong> решили, что это шум, хотя сигнал есть.</li>
+            <li><strong class="text-rose-400">Пропуск сигнала (ПС, вероятность β):</strong> решили, что сигнал есть, хотя его нет.</li>
+          </ul>
+
+          <div class="formula-block">
+            Вероятность правильного обнаружения: \(D = 1 - \beta\)
+          </div>
+        </div>
+      </article>
+
+      <!-- Q22 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="22">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">22</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Критерий минимума среднего риска (Байеса)</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Пусть \(r_F\) — потери за ложную тревогу, \(r_\beta\) — потери за пропуск сигнала.</p>
+
+          <div class="formula-block">
+            <strong>Средний риск:</strong>
+            <div class="mt-2">\(R = r_F P(H_0) F + r_\beta P(H_1) \beta\)</div>
+          </div>
+
+          <p><strong>Суть:</strong> приёмник оптимален, если минимизирует средний риск \(R\).</p>
+
+          <div class="formula-block">
+            <strong>Правило принятия решения:</strong> вычисляется отношение правдоподобия
+            <div class="mt-2">\(\Lambda = \frac{W(Z|H_1)}{W(Z|H_0)}\)</div>
+            <div class="mt-2">и сравнивается с порогом:</div>
+            <div class="mt-2 text-center">\(\Lambda_0 = \frac{r_F P(H_0)}{r_\beta P(H_1)}\)</div>
+            <div class="mt-2">Если \(\Lambda \geq \Lambda_0\) → принимаем \(H_1\); если \(\Lambda < \Lambda_0\) → \(H_0\).</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q23 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="23">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">23</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Критерий идеального наблюдателя</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Используется, когда \(r_F = r_\beta\) (потери равны).</p>
+          <p><strong>Суть:</strong> минимизируется полная вероятность ошибочных решений:</p>
+          <div class="formula-block">
+            \(P_{ош} = P(H_0)F + P(H_1)\beta\)
+          </div>
+          <p><strong>Порог:</strong></p>
+          <div class="formula-block">
+            \(\Lambda_0 = \frac{P(H_0)}{P(H_1)}\)
+          </div>
+        </div>
+      </article>
+
+      <!-- Q24 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="24">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">24</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Критерий Неймана-Пирсона</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Используется, когда априорные вероятности \(P(H_0)\) и \(P(H_1)\) неизвестны.</p>
+          <p><strong>Суть:</strong> жёстко фиксируем допустимую вероятность ложной тревоги \(F = F_0 = const\) (обычно \(10^{-4}...10^{-7}\)) и максимизируем \(D\) (минимизируем \(\beta\)).</p>
+          <p><strong>Порог \(\Lambda_0\):</strong> выбирается из условия, чтобы площадь под кривой ПВ шума равнялась заданному \(F_0\).</p>
+
+          <div class="key-point">
+            <strong>Сравнение критериев:</strong> все используют одно и то же отношение правдоподобия \(\Lambda\). Отличие — в способе выбора порога \(\Lambda_0\):<br>
+            • <strong>Байес:</strong> через стоимости ошибок и априорные вероятности<br>
+            • <strong>Идеальный наблюдатель:</strong> только через априорные вероятности<br>
+            • <strong>Нейман-Пирсон:</strong> через жёстко заданную ложную тревогу
+          </div>
+        </div>
+      </article>
+
+      <!-- Q25 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="25">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">25</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Характеристики обнаружения сигналов в помехах</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong class="text-sky-400">Характеристика обнаружения</strong> — зависимость вероятности правильного обнаружения \(D\) от ОСШ при заданном значении \(F\).</p>
+          <p><strong>Физический смысл:</strong> показывает эффективность (потенциальное качество) приёмника. Чем круче график \(D\) от ОСШ — тем лучше приёмник.</p>
+          <p>Для расчёта необходимо знать законы распределения \(\Lambda\) при \(H_0\) и \(H_1\).</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Topic 8 -->
+    <section id="topic-8" class="mb-16 scroll-mt-8">
+      <div class="section-header pb-3 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-sky-400 tracking-widest">ЛИСТ 8</span>
+        </div>
+        <h2 class="text-3xl font-bold mt-2">Обнаружение детерминированных сигналов в БГШ</h2>
+        <p class="text-slate-400 mt-2">Вопросы 26–31</p>
+      </div>
+
+      <!-- Q26 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="26">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">26</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Оптимальный приёмник на основе коррелятора</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Для обнаружения полностью известного сигнала \(S(t)\) на фоне БГШ оптимальный приёмник вычисляет корреляционный интеграл:</p>
+          <div class="formula-block">
+            \(\lambda = \int_0^{T_н} Z(t) S(t)\,dt\)
+            <div class="mt-2 text-sm text-slate-400">где \(T_н = T_c\) — интервал наблюдения.</div>
+          </div>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Алгоритм работы коррелятора:</h4>
+          <ol class="list-decimal ml-6 space-y-1">
+            <li>Умножение \(Z(t)\) на эталонный сигнал \(S(t)\).</li>
+            <li>Интегрирование на интервале \(T_н\).</li>
+            <li>Сравнение \(\lambda\) с порогом \(\lambda_0\).</li>
+          </ol>
+
+          <div class="scheme-block">
+            <strong>Структура:</strong> перемножитель → интегратор → пороговое устройство
+          </div>
+        </div>
+      </article>
+
+      <!-- Q27 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="27">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">27</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Оптимальный приёмник на основе согласованного фильтра</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>СФ — линейный фильтр, ИХ которого специально подобрана для максимизации ОСШ на выходе в момент \(t = T_н\).</p>
+
+          <div class="formula-block">
+            <strong>Условие согласования (ИХ фильтра):</strong>
+            <div class="mt-2">\(K_c(t) = C \cdot S(T_н - t)\)</div>
+            <div class="mt-2 text-sm text-slate-400">ИХ = зеркально отражённый во времени и сдвинутый на \(T_н\) ожидаемый сигнал.</div>
+          </div>
+
+          <div class="key-point">
+            <strong>Условие физической реализуемости:</strong> длительность ИХ (память фильтра) \(\geq T_c\).
+          </div>
+        </div>
+      </article>
+
+      <!-- Q28 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="28">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">28</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Частотная характеристика СФ</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <div class="formula-block">
+            \(K_c(j\omega) = C \cdot S^*(j\omega) \cdot e^{-j\omega T_н}\)
+          </div>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Свойства ЧХ СФ:</h4>
+          <ul class="space-y-2 ml-4">
+            <li><strong>АЧХ:</strong> \(|K_c(j\omega)| = C \cdot |S(j\omega)|\) — повторяет амплитудный спектр сигнала.</li>
+            <li><strong>ФЧХ:</strong> \(\psi_c(\omega) = -\varphi_s(\omega) - \omega T_н\) — компенсирует фазовые сдвиги.</li>
+            <li><strong>Инвариантность:</strong> СФ согласован и с любым сигналом вида \(\gamma \cdot S(t - t_0)\).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Q29 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="29">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">29</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Сигнал и шум на выходе СФ</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong>Сигнальная составляющая:</strong> при подаче \(S(t)\) выходной сигнал с точностью до постоянного множителя совпадает с <strong>автокорреляционной функцией</strong> сигнала:</p>
+          <div class="formula-block">
+            \(S_{вых}(t) \sim R_s(\tau)\)
+          </div>
+
+          <p><strong>Шумовая составляющая:</strong> СФ — линейная система, на входе — гауссовский шум, поэтому на выходе шум остаётся гауссовским с \(M=0\).</p>
+        </div>
+      </article>
+
+      <!-- Q30 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="30">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">30</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">ОСШ на выходе СФ</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Главное свойство СФ — обеспечивает <strong>максимально возможное ОСШ</strong> среди всех линейных фильтров.</p>
+
+          <div class="formula-block">
+            <div class="text-center">\(q_{max}^2 = \frac{S_{вых}^2(T_н)}{\sigma_{ш.вых}^2} = \frac{2E_c}{N_0}\)</div>
+            <div class="mt-2 text-sm text-slate-400">где \(E_c\) — энергия сигнала, \(N_0\) — спектральная плотность БГШ.</div>
+          </div>
+
+          <div class="key-point">
+            <strong>Ключевой вывод:</strong> максимальное ОСШ зависит только от <strong>энергии сигнала</strong> и не зависит от его формы. Поэтому форму выбирают из требований к разрешающей способности и помехоустойчивости.
+          </div>
+        </div>
+      </article>
+
+      <!-- Q31 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="31">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">31</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Временная трактовка работы СФ</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>СФ — устройство с памятью, которое «накапливает» энергию сигнала. Выходной сигнал — сумма элементарных откликов.</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Результат:</h4>
+          <ul class="space-y-2 ml-4">
+            <li>Длительность выходного сигнала увеличивается (\(\tau_{вых} = 2\tau_{вх}\) для одиночного импульса).</li>
+            <li>Форма искажается (превращается в АКФ).</li>
+            <li>В момент \(t = T_н\) все гармоники складываются синфазно — пик напряжения и максимальное ОСШ.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Topic 9 -->
+    <section id="topic-9" class="mb-16 scroll-mt-8">
+      <div class="section-header pb-3 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-sky-400 tracking-widest">ЛИСТ 9</span>
+        </div>
+        <h2 class="text-3xl font-bold mt-2">Характеристики обнаружителя. Небелый шум. Случайная фаза</h2>
+        <p class="text-slate-400 mt-2">Вопросы 32–37</p>
+      </div>
+
+      <!-- Q32-33 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="32 33">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">32–33</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Характеристики оптимального обнаружителя в БГШ</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>На выходе оптимального приёмника величина \(\lambda\) — случайная.</p>
+
+          <div class="formula-block">
+            <strong>При \(H_0\) (только шум):</strong> \(M[\lambda] = 0\), \(\sigma_\lambda^2 = \frac{N_0 E_c}{2}\)<br>
+            <strong>При \(H_1\) (сигнал + шум):</strong> \(M[\lambda] = E_c\), \(\sigma_\lambda^2 = \frac{N_0 E_c}{2}\)
+          </div>
+
+          <div class="formula-block">
+            <strong>Вероятность правильного обнаружения:</strong>
+            <div class="mt-2">\(D = 1 - F\left(\frac{\lambda_0 - E_c}{\sigma_\lambda}\right)\)</div>
+            <div class="mt-2 text-sm text-slate-400">где \(F\) — интеграл вероятности (функция Лапласа).</div>
+          </div>
+
+          <p><strong>Характеристика обнаружения:</strong> зависимость \(D\) от \(q^2 = \frac{2E_c}{N_0}\) при фиксированном \(F\). Чем круче график — тем эффективнее приёмник.</p>
+        </div>
+      </article>
+
+      <!-- Q34 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="34">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">34</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">СФ при комплексном описании УСП</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Для узкополосных сигналов используется комплексная огибающая \(\dot{S}(t)\).</p>
+          <div class="formula-block">
+            <strong>Комплексная ИХ СФ:</strong>
+            <div class="mt-2">\(\dot{K}_c(t) = C \cdot \dot{S}^*(T_н - t)\)</div>
+          </div>
+          <p>Комплексная огибающая на выходе СФ совпадает с АКФ комплексной огибающей входного сигнала.</p>
+        </div>
+      </article>
+
+      <!-- Q35 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="35">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">35</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Обнаружение детерминированного сигнала в НеБГШ</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Если шум коррелированный с неравномерным спектром \(E_N(\omega)\), оптимальный фильтр — каскад двух звеньев:</p>
+
+          <div class="scheme-block">
+            <strong>Выбеливающий фильтр → Согласованный фильтр</strong>
+          </div>
+
+          <div class="formula-block">
+            <strong>1. Выбеливающий фильтр:</strong>
+            <div class="mt-2">\(K_1(j\omega) = \frac{1}{\sqrt{E_N(\omega)}}\)</div>
+            <div class="mt-2 text-sm">Преобразует НеБГШ в белый, но искажает спектр сигнала.</div>
+          </div>
+
+          <div class="formula-block">
+            <strong>2. СФ для изменённого сигнала:</strong>
+            <div class="mt-2">\(K_2(j\omega) = C \cdot \dot{S}_1^*(j\omega) \cdot e^{-j\omega T_н}\)</div>
+          </div>
+
+          <div class="formula-block">
+            <strong>Итоговая ЧХ:</strong>
+            <div class="mt-2">\(K_{opt}(j\omega) = C \cdot \frac{\dot{S}^*(j\omega)}{E_N(\omega)} \cdot e^{-j\omega T_н}\)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q36 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="36">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">36</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Дискретный оптимальный фильтр</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>При дискретных отсчётах \(t_k\) вектор наблюдений \(\mathbf{Z} = [z_1, z_2, ..., z_M]^T\).</p>
+          <div class="formula-block">
+            <strong>Правило принятия решения:</strong>
+            <div class="mt-2">\(\mathbf{Z}^T \mathbf{R}^{-1} \mathbf{S} \geq \lambda_0\)</div>
+            <div class="mt-2 text-sm">где \(\mathbf{R}\) — корреляционная матрица шума, \(\mathbf{S}\) — вектор отсчётов сигнала.</div>
+          </div>
+          <p>Если шум белый (\(\mathbf{R} = \sigma^2 \mathbf{I}\)), выражение сводится к скалярному произведению (дискретный коррелятор/СФ).</p>
+        </div>
+      </article>
+
+      <!-- Q37 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="37">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">37</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Обнаружение радиосигнала со случайной начальной фазой</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <div class="formula-block">
+            <strong>Модель сигнала:</strong>
+            <div class="mt-2">\(S(t, \varphi) = A_0 f(t) \cos(\omega_0 t + \varphi)\)</div>
+            <div class="mt-2 text-sm">\(\varphi\) — равномерное распределение на \([0, 2\pi]\).</div>
+          </div>
+
+          <p><strong>Принцип:</strong> приёмник усредняет отношение правдоподобия по всем \(\varphi\). После усреднения — сравнение с порогом:</p>
+          <div class="formula-block">
+            \(\lambda = \sqrt{\lambda_1^2 + \lambda_2^2}\)
+            <div class="mt-2 text-sm">где \(\lambda_1, \lambda_2\) — квадратурные корреляционные интегралы.</div>
+          </div>
+
+          <div class="scheme-block">
+            <strong>Структура приёмника:</strong> двухканальный коррелятор или<br>
+            <strong>СФ → Амплитудный детектор → Пороговое устройство</strong>
+          </div>
+
+          <p><strong>Физический смысл:</strong> амплитудный детектор «усредняет» выходное напряжение СФ за период ВЧ, делая приёмник нечувствительным к неизвестной начальной фазе.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Topic 10 -->
+    <section id="topic-10" class="mb-16 scroll-mt-8">
+      <div class="section-header pb-3 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-sky-400 tracking-widest">ЛИСТ 10</span>
+        </div>
+        <h2 class="text-3xl font-bold mt-2">Измерение параметров сигналов</h2>
+        <p class="text-slate-400 mt-2">Вопросы 38–47</p>
+      </div>
+
+      <!-- Q38-40 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="38 39 40">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">38–40</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Обнаружение сигналов со случайными параметрами</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <ul class="space-y-3 ml-4">
+            <li><strong class="text-emerald-400">Случайные фаза и амплитуда:</strong> структура идентична — СФ → АД → Порог. Огибающая — обобщённый закон Релея.</li>
+            <li><strong class="text-emerald-400">Случайные фаза, амплитуда и частота (Доплер):</strong> многоканальный приёмник (банк СФ на пробные \(\Omega_{Dk}\)).</li>
+            <li><strong class="text-emerald-400">Чисто случайный сигнал:</strong> оптимальный приёмник — энергетический детектор (квадратор → интегратор → порог).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Q41 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="41">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">41</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Постановка задачи измерения параметров</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Оценка параметра \(\hat{a}\) — функция от реализации \(Z(t)\).</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Три требования к качеству оценок:</h4>
+          <ul class="space-y-2 ml-4">
+            <li><strong class="text-emerald-400">Несмещённость:</strong> \(M[\hat{a}] = a\)</li>
+            <li><strong class="text-emerald-400">Состоятельность:</strong> при \(T_н \to \infty\) оценка сходится к истинному значению.</li>
+            <li><strong class="text-emerald-400">Эффективность:</strong> имеет минимально возможную дисперсию (достигает границы Крамера-Рао).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Q42 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="42">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">42</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Байесовские оценки</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Минимизируют средний риск при заданной функции потерь. Требуют знания априорной ПВ \(W(a)\).</p>
+          <div class="formula-block">
+            <strong>Оценка МСКО:</strong>
+            <div class="mt-2">\(\hat{a}_{МСКО} = M[a/Z]\)</div>
+            <div class="mt-2 text-sm">МО апостериорного распределения.</div>
+          </div>
+          <p><strong>Наиболее вероятная оценка:</strong> значение, при котором \(W(a/Z)\) достигает максимума.</p>
+        </div>
+      </article>
+
+      <!-- Q43 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="43">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">43</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Связь задач обнаружения и оценивания</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <ul class="space-y-2 ml-4">
+            <li><strong>Обнаружение:</strong> «Есть ли сигнал?» — проверяется факт превышения порога.</li>
+            <li><strong>Оценивание:</strong> «Чему равен параметр?» — ищется значение, максимизирующее апостериорную плотность.</li>
+          </ul>
+          <p>При малом ОСШ сначала решается задача обнаружения, и только при положительном решении — оценивание.</p>
+        </div>
+      </article>
+
+      <!-- Q44-45 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="44 45">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">44–45</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Векторные и несущественные параметры</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong>Векторные параметры:</strong> оценивается вектор \(\mathbf{A} = [a_1, a_2, ..., a_m]^T\). Скалярные формулы обобщаются на матричный вид (матрица Фишера).</p>
+          <p><strong>Несущественные параметры:</strong> влияют на сигнал, но не подлежат оценке (например, начальная фаза при измерении времени прихода). Функцию правдоподобия необходимо усреднить (проинтегрировать) по всем возможным значениям несущественного параметра.</p>
+        </div>
+      </article>
+
+      <!-- Q46 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="46">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">46</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">МП-оценки неэнергетических параметров в БГШ</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>МП-оценка находится максимизацией функции правдоподобия \(W(Z/a)\), что эквивалентно максимизации корреляционного интеграла \(\lambda(a)\).</p>
+          <p><strong>Схемотехническая реализация:</strong> многоканальный корреляционный или фильтрационный приёмник. Каждый канал — на своё пробное значение \(a_j\). Оценкой \(\hat{a}_{МП}\) считается значение, в канале которого получен максимальный отклик.</p>
+        </div>
+      </article>
+
+      <!-- Q47 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="47">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">47</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Потенциальная точность измерения неэнергетических параметров</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Дисперсия ошибки оценки обратно пропорциональна ОСШ и кривизне (второй производной) КФ сигнала.</p>
+
+          <div class="formula-block">
+            <strong>Точность измерения времени прихода \(\tau\):</strong>
+            <div class="mt-2">\(\sigma_\tau^2 \sim \frac{1}{q^2 \cdot (\Delta F)^2}\)</div>
+            <div class="mt-1 text-sm">Тем выше, чем шире спектр сигнала.</div>
+          </div>
+
+          <div class="formula-block">
+            <strong>Точность измерения частоты \(\Omega\):</strong>
+            <div class="mt-2">\(\sigma_\Omega^2 \sim \frac{1}{q^2 \cdot T_c^2}\)</div>
+            <div class="mt-1 text-sm">Тем выше, чем больше длительность сигнала.</div>
+          </div>
+
+          <div class="warning-point">
+            <strong>Принцип неопределённости:</strong> невозможно одновременно повысить точность измерения времени и частоты простым изменением \(T_c\), так как увеличение \(T_c\) сужает спектр (ухудшает точность по времени), и наоборот.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Topic 11 -->
+    <section id="topic-11" class="mb-16 scroll-mt-8">
+      <div class="section-header pb-3 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-sky-400 tracking-widest">ЛИСТ 11</span>
+        </div>
+        <h2 class="text-3xl font-bold mt-2">Разрешение. Сложные сигналы. Фильтрация</h2>
+        <p class="text-slate-400 mt-2">Вопросы 48–56</p>
+      </div>
+
+      <!-- Q48 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="48">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">48</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Совместное измерение времени прихода и частоты</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Модель: \(Z(t) = S(t, \tau, \Omega, \varphi_0) + N(t)\), где \(\varphi_0\) — несущественный параметр.</p>
+          <p><strong>Алгоритм:</strong> для исключения \(\varphi_0\) функция правдоподобия осредняется. МП-оценки \(\hat{\tau}\) и \(\hat{\Omega}\) — из условия максимума огибающей \(|\lambda(\tau, \Omega)|\).</p>
+          <p><strong>Реализация:</strong> многоканальный приёмник, каждый канал — на пробную пару \((\tau_j, \Omega_k)\).</p>
+        </div>
+      </article>
+
+      <!-- Q49 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="49">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">49</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">МП-оценка амплитуды радиоимпульса</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p>Оценка \(\hat{A}\) находится из уравнения максимума функции правдоподобия. Основная операция — интегрирование \(Z(t)\) с весом \(S_1(t)\) (работа СФ или коррелятора).</p>
+          <p><strong>Свойства:</strong> оценка несмещённая и эффективная (достигает границы Крамера-Рао). Относительная дисперсия обратно пропорциональна ОСШ.</p>
+        </div>
+      </article>
+
+      <!-- Q50 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="50">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">50</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Оценивание методом наименьших квадратов (МНК)</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong>Суть:</strong> метод не требует знания априорных вероятностных характеристик — главное достоинство.</p>
+          <p><strong>Математическая модель:</strong> \(\mathbf{Y} = \mathbf{X}\mathbf{A} + \mathbf{V}\)</p>
+
+          <div class="formula-block">
+            <strong>Решение (матричная форма):</strong>
+            <div class="mt-2">\(\mathbf{A}_{мнк} = (\mathbf{X}^T \mathbf{X})^{-1} \mathbf{X}^T \mathbf{Y}\)</div>
+          </div>
+
+          <p><strong>Свойства:</strong> оценка линейна, несмещена и обладает наименьшей дисперсией среди всех линейных оценок.</p>
+        </div>
+      </article>
+
+      <!-- Q51 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="51">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">51</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Задача разрешения. Функция неопределённости (ФН)</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong class="text-sky-400">Разрешающая способность:</strong> способность РЭС воспринимать два близко расположенных сигнала как раздельные.</p>
+
+          <p><strong>Функция неопределённости \(\chi(\tau, \Omega)\):</strong> характеризует совместное разрешение по \(\tau\) и \(\Omega\). Представляет собой модуль взаимной КФ комплексной огибающей сигнала с самим собой, смещённым по \(\tau\) и \(\Omega\).</p>
+
+          <div class="key-point">
+            <strong>Тело неопределённости:</strong> объём под поверхностью \(\chi(\tau, \Omega)\) постоянен для любой формы сигнала.<br>
+            <strong>Разрешающая способность:</strong> по времени \(\delta_\tau \approx 1/\Delta F\), по частоте \(\delta_\Omega \approx 1/T_c\).
+          </div>
+        </div>
+      </article>
+
+      <!-- Q52 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="52">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">52</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Сложные сигналы (СлС)</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong>Определение:</strong> сигналы, у которых база \(B = T_c \cdot \Delta F \gg 1\) (одновременно большая длительность и широкий спектр).</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Виды:</h4>
+          <ul class="space-y-2 ml-4">
+            <li>Сигналы с <strong>линейной частотной модуляцией (ЛЧМ)</strong></li>
+            <li><strong>Фазоманипулированные (ФМн)</strong> сигналы (коды Баркера, М-последовательности)</li>
+          </ul>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Свойства:</h4>
+          <ul class="space-y-2 ml-4">
+            <li>Обеспечивают высокое разрешение и по \(\tau\), и по \(\Omega\) одновременно (сжатие импульса в \(B\) раз).</li>
+            <li>Высокая энергетическая и структурная скрытность.</li>
+            <li>Помехоустойчивость к узкополосным помехам.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Q53 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="53">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">53</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Постановка задачи оптимальной линейной фильтрации</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong>Отличие от оценки:</strong> при оценке параметр \(a = const\). При фильтрации \(a(t)\) или вектор состояния \(\mathbf{Y}(t)\) изменяется во времени.</p>
+
+          <div class="formula-block">
+            <strong>Уравнение состояния:</strong>
+            <div class="mt-2">\(\mathbf{Y}_{k+1} = \mathbf{F}_g(k)\mathbf{Y}_k + \mathbf{H}_g(k)\mathbf{U}_k + \mathbf{V}(k)\)</div>
+          </div>
+
+          <div class="formula-block">
+            <strong>Уравнение наблюдения:</strong>
+            <div class="mt-2">\(\mathbf{X}_k = \mathbf{C}(k)\mathbf{Y}_k + \mathbf{N}(k)\)</div>
+          </div>
+
+          <p><strong>Критерий оптимальности:</strong> минимум дисперсий компонентов вектора ошибки фильтрации (МДКВОФ).</p>
+        </div>
+      </article>
+
+      <!-- Q54 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="54">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">54</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Рекурсивный алгоритм. Дискретный фильтр Калмана-Бьюси</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong>Идея:</strong> алгоритм работает по принципу «Предсказание → Коррекция». Не нужно хранить всю историю измерений.</p>
+
+          <div class="formula-block">
+            <strong>Экстраполяция (Предсказание):</strong>
+            <div class="mt-2">\(\mathbf{Y}^*_{k+1} = \mathbf{F}_g(k)\mathbf{Y}_k\)</div>
+          </div>
+
+          <div class="formula-block">
+            <strong>Коррекция:</strong>
+            <div class="mt-2">\(\mathbf{Y}_{k+1} = \mathbf{Y}^*_{k+1} + \mathbf{K}_{k+1}[\mathbf{X}_{k+1} - \mathbf{C}(k+1)\mathbf{Y}^*_{k+1}]\)</div>
+            <div class="mt-2 text-sm">где \(\mathbf{K}_{k+1}\) — усиление Калмана.</div>
+          </div>
+
+          <div class="key-point">
+            <strong>Физический смысл невязки:</strong> это «новая информация», полученная от измерителя.
+          </div>
+        </div>
+      </article>
+
+      <!-- Q55 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="55">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">55</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">ДФКБ при ненулевых начальных условиях</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong>Детерминированное воздействие:</strong> если в уравнении состояния есть известное управление \(\mathbf{U}_k\), оно добавляется в блок экстраполяции:</p>
+          <div class="formula-block">
+            \(\mathbf{Y}^*_{k+1} = \mathbf{F}_g(k)\mathbf{Y}_k + \mathbf{H}_g(k)\mathbf{U}_k\)
+          </div>
+
+          <p><strong>Начальные условия:</strong> если \(\mathbf{Y}(k_0)\) неизвестен, его задают произвольным (например, нулевым), а априорную матрицу ошибок \(\mathbf{R}_Y(k_0)\) — пропорциональной единичной. Благодаря коррекции через несколько тактов («такты согласования») влияние начальных условий затухает.</p>
+        </div>
+      </article>
+
+      <!-- Q56 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="56">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">56</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Экстраполяция дискретных процессов</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong>Задача предсказания:</strong> получение наилучшей оценки \(\mathbf{Y}_{k+m/k}\) на \(m\) шагов вперёд на основе данных до момента \(k\).</p>
+          <p><strong>Применение:</strong> наведение управляемых объектов «на упреждение» (ракеты на цель).</p>
+          <p><strong>Алгоритм:</strong> последовательное применение уравнения состояния (матрицы \(\mathbf{F}_g\)) без новых измерений. Ошибка экстраполяции растёт с увеличением горизонта \(m\).</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Topic 12 -->
+    <section id="topic-12" class="mb-16 scroll-mt-8">
+      <div class="section-header pb-3 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-sky-400 tracking-widest">ЛИСТ 12</span>
+        </div>
+        <h2 class="text-3xl font-bold mt-2">Распознавание объектов. Практические вопросы</h2>
+        <p class="text-slate-400 mt-2">Вопросы 57–58 + Практика 1–17</p>
+      </div>
+
+      <!-- Q57 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="57">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">57</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Распознавание. Физико-технические и РЛ-признаки ВКО</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong class="text-sky-400">Распознавание объектов</strong> — отнесение наблюдаемого ВКО по измеренным признакам к одному из заранее определённых классов (заключительный Этап III обработки).</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Физико-технические признаки:</h4>
+          <p>Определяются конструкцией и назначением ВКО: габаритные размеры, масса, форма корпуса, наличие выступающих частей (антенн, солнечных батарей), характер движения (вращение, стабилизация).</p>
+
+          <h4 class="font-semibold text-slate-200 mt-6 mb-2">Радиолокационные (сигнальные) признаки:</h4>
+          <p>Проявляются в структуре отражённого сигнала: ЭПР и её флуктуации, поляризационная матрица рассеяния, микродоплеровские спектры, закон модуляции сигнала.</p>
+        </div>
+      </article>
+
+      <!-- Q58 -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="58">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">58</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Распознавание. Алфавит классов. Словарь признаков</h3>
+          </div>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+          <p><strong>Алфавит классов:</strong> конечное множество классов объектов. Для космических РЭС: РН, КА, ГЧ, космический мусор (фрагменты), МБР/БР.</p>
+
+          <p><strong>Словарь признаков:</strong> набор измеряемых параметров (информационный вектор):</p>
+          <ul class="space-y-2 ml-4">
+            <li><strong>Траекторные:</strong> дальность \(R\), радиальная скорость \(V_R\), угловые координаты (УМ, АЗ).</li>
+            <li><strong>Сигнальные:</strong> амплитуда/ЭПР, фаза, доплеровский сдвиг, поляризация.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Practice -->
+      <article class="question-card rounded-2xl p-6 lg:p-8 mb-6 fade-in" data-q="практика">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="q-number w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">📊</div>
+          <div>
+            <h3 class="text-xl lg:text-2xl font-bold">Практические вопросы (лабораторные работы)</h3>
+          </div>
+        </div>
+        <div class="space-y-6 text-slate-300 leading-relaxed">
+
+          <div>
+            <h4 class="font-semibold text-sky-400 mb-3">Блок 1. Детерминированные сигналы</h4>
+
+            <div class="mb-4 p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div class="font-semibold text-emerald-400 mb-2">Меандр (вопросы 1, 4, 7):</div>
+              <ul class="space-y-1 text-sm ml-4">
+                <li><strong>ПВ:</strong> две узкие линии (дельта-функции) на уровнях \(+A\) и \(-A\).</li>
+                <li><strong>ФВ:</strong> ступенчатая, скачки на \(-A\) и \(+A\) (значения 0.5 и 1.0).</li>
+                <li><strong>КФ:</strong> треугольные импульсы, периодически повторяющиеся с периодом \(T/2\). Максимум при \(\tau=0\).</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div class="font-semibold text-emerald-400 mb-2">Гармонический сигнал (вопросы 2, 5, 8):</div>
+              <ul class="space-y-1 text-sm ml-4">
+                <li><strong>ПВ:</strong> U-образная кривая (арксинусное распределение). Пики на \(\pm A\), провал в нуле.</li>
+                <li><strong>ФВ:</strong> плавная S-образная кривая от 0 до 1.</li>
+                <li><strong>КФ:</strong> незатухающая косинусоида \(R(\tau) = \frac{A^2}{2}\cos(\omega_0\tau)\).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-semibold text-sky-400 mb-3">Блок 2. Шумы и их преобразования</h4>
+
+            <div class="mb-4 p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div class="font-semibold text-emerald-400 mb-2">Квазибелый шум (вопросы 3, 6, 9):</div>
+              <ul class="space-y-1 text-sm ml-4">
+                <li><strong>ПВ:</strong> колоколообразная (нормальное распределение). Максимум при \(M=0\).</li>
+                <li><strong>ФВ:</strong> S-образная (интеграл вероятности), точка перегиба при \(x=0\).</li>
+                <li><strong>КФ:</strong> узкий пик в начале координат (\(\tau_к \approx 1/\Delta F\)).</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div class="font-semibold text-emerald-400 mb-2">Квазибелый шум на выходе УПЧ (вопрос 12):</div>
+              <ul class="space-y-1 text-sm ml-4">
+                <li><strong>КФ:</strong> растянутый пик с высокочастотным заполнением (биения на \(f_{ПЧ}\)).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-semibold text-sky-400 mb-3">Блок 3. Смесь сигнала и шума</h4>
+
+            <div class="mb-4 p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div class="font-semibold text-emerald-400 mb-2">КФ смеси шума и гармоники (вопрос 10):</div>
+              <p class="text-sm ml-4">Затухающая косинусоида. Шумовая часть быстро спадает, гармоническая — остаётся.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div class="font-semibold text-emerald-400 mb-2">ПВ смеси шума и гармоники (вопрос 11):</div>
+              <p class="text-sm ml-4">Зависит от ОСШ. При малом ОСШ — колокол (гауссовская). При большом — U-образная (арксинусная).</p>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-semibold text-sky-400 mb-3">Блок 4. Нелинейные преобразования (АД)</h4>
+
+            <div class="mb-4 p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div class="font-semibold text-emerald-400 mb-2">Шум на входе АД (вопросы 13, 14):</div>
+              <p class="text-sm ml-4"><strong>ПВ:</strong> «колокол» с асимметричным хвостом (распределение Релея). <strong>ФВ:</strong> экспоненциальная кривая.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div class="font-semibold text-emerald-400 mb-2">Гармоника+Шум на входе АД (вопросы 15, 16):</div>
+              <p class="text-sm ml-4">Обобщённый закон Релея (Райса). При большом ОСШ — симметричный колокол (нормальное) вокруг \(A\).</p>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-semibold text-sky-400 mb-3">Блок 5. Псевдослучайные последовательности</h4>
+
+            <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div class="font-semibold text-emerald-400 mb-2">АКФ последовательности 1011000101 (вопрос 17):</div>
+              <ol class="list-decimal text-sm ml-4 space-y-1">
+                <li>Заменить биты 0 на -1: 1, -1, 1, 1, -1, -1, -1, 1, -1, 1.</li>
+                <li>При \(\tau=0\): сумма произведений = \(N=10\) (главный пик).</li>
+                <li>При \(\tau=1,2,...,9\): перемножаем и суммируем.</li>
+              </ol>
+              <p class="text-sm mt-2 ml-4"><strong>Результат:</strong> узкий главный пик высотой 10 при \(\tau=0\) и низкий уровень боковых лепестков (от -2 до +2).</p>
+            </div>
+          </div>
+
+        </div>
+      </article>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-8 border-t border-slate-800 text-center text-sm text-slate-500">
+      <p>Статистическая радиотехника • Полный конспект • 58 вопросов</p>
+      <p class="mt-2 text-xs">Удачи на экзамене! 🎓</p>
+    </footer>
+  </main>
+</div>
+
+<!-- Scroll to top button -->
+<div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+  <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</div>
+
+<script>
+  // Render KaTeX formulas
+  document.addEventListener("DOMContentLoaded", function() {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "\\[", right: "\\]", display: true}
+      ],
+      throwOnError: false
+    });
+  });
+
+  // Scroll to top button
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) {
+      scrollTopBtn.classList.add('visible');
+    } else {
+      scrollTopBtn.classList.remove('visible');
+    }
+  });
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Sidebar toggle (mobile)
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('active');
+  }
+
+  // Active topic highlighting
+  const topicBtns = document.querySelectorAll('.topic-btn');
+  const sections = document.querySelectorAll('section[id^="topic-"]');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        topicBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(section => observer.observe(section));
+
+  // Close sidebar on topic click (mobile)
+  topicBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (window.innerWidth < 1024) {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('active');
+      }
+    });
+  });
+
+  // Search functionality
+  const searchInput = document.getElementById('searchInput');
+  const questionCards = document.querySelectorAll('.question-card');
+
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase().trim();
+
+    questionCards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      const qNum = card.getAttribute('data-q') || '';
+
+      if (!query) {
+        card.style.display = '';
+        card.style.opacity = '1';
+        return;
+      }
+
+      const matches = text.includes(query) || qNum.includes(query);
+      card.style.display = matches ? '' : 'none';
+      card.style.opacity = matches ? '1' : '0';
+    });
+
+    // Show/hide sections based on visible cards
+    sections.forEach(section => {
+      const visibleCards = section.querySelectorAll('.question-card[style*="display: none"]');
+      const allCards = section.querySelectorAll('.question-card');
+      if (query && visibleCards.length === allCards.length) {
+        section.style.display = 'none';
+      } else {
+        section.style.display = '';
+      }
+    });
+  });
+
+  // Fade-in animation on scroll
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.question-card').forEach(card => {
+    fadeObserver.observe(card);
+  });
+</script>
+
+</body>
+</html>
+
